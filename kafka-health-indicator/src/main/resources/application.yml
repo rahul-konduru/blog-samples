@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: kafka-health-indicator
+  kafka:
+    bootstrap-servers: "localhost:29092"
+    consumer:
+      group-id: "rk-consumer-group"
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+      group:
+        liveness:
+          include: kafka
+        readiness:
+          include: kafka
